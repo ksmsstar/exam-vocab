@@ -1,5 +1,5 @@
 /* 离线缓存：应用外壳 + 词库 */
-var CACHE = "exam-vocab-v2";
+var CACHE = "exam-vocab-v3";
 var ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./core.js",
   "./data/vocab.js", "./lib/xlsx.full.min.js", "./manifest.webmanifest",
