@@ -527,7 +527,7 @@
     var box = $("reminder");
     if (reminderDue()) {
       box.hidden = false;
-      $("reminder-sub").textContent = "已经 " + new Date().getHours() + " 点了，今天的词还没背完。";
+      $("reminder-sub").textContent = "已经 " + new Date().getHours() + " 点了，今天的练习还没做完。";
       if (!window.Notification) { $("reminder-perm").hidden = true; }
       else if (Notification.permission === "default") { $("reminder-perm").hidden = false; }
       else { $("reminder-perm").hidden = true; }
@@ -543,13 +543,13 @@
     var on = false;
     titleTimer = setInterval(function () {
       on = !on;
-      document.title = on ? "⏰ 还没打卡" : "四六级必考词汇";
+      document.title = on ? "⏰ 还没练习" : "千早爱音的吉他";
     }, 1200);
   }
 
   function stopTitleFlash() {
     if (titleTimer) { clearInterval(titleTimer); titleTimer = null; }
-    document.title = "四六级必考词汇";
+    document.title = "千早爱音的吉他";
   }
 
   /* ---------------- 初始化 ---------------- */
@@ -584,7 +584,7 @@
       Core.checkin(state, Date.now());
       saveState();
       renderCheckin();
-      toast("打卡完成");
+      toast("已签到");
     });
 
     $("done-more").addEventListener("click", function () {
@@ -643,7 +643,7 @@
     $("weak-export").addEventListener("click", function () {
       var weak = Core.weakList(state, dict);
       if (!weak.length) { toast("易错本是空的"); return; }
-      download("易错本-anki-" + Core.dayKey(Date.now()) + ".csv",
+      download("错题-anki-" + Core.dayKey(Date.now()) + ".csv",
         Core.ankiCsv(weak.map(function (w) { return w.item; })), "text/csv;charset=utf-8");
       toast("已导出 " + weak.length + " 条");
     });
@@ -651,7 +651,7 @@
     $("export-anki").addEventListener("click", function () {
       var items = Object.keys(dict).map(function (id) { return dict[id]; });
       items.sort(function (a, b) { return a.order - b.order; });
-      download("四六级词汇-anki-" + Core.dayKey(Date.now()) + ".csv", Core.ankiCsv(items), "text/csv;charset=utf-8");
+      download("练习记录-anki-" + Core.dayKey(Date.now()) + ".csv", Core.ankiCsv(items), "text/csv;charset=utf-8");
       toast("已导出 " + items.length + " 条");
     });
 
@@ -692,7 +692,7 @@
 
     $("export-btn").addEventListener("click", function () {
       var payload = { app: "exam-vocab", version: 1, exportedAt: new Date().toISOString(), state: state };
-      download("四六级词汇备份-" + Core.dayKey(Date.now()) + ".json", JSON.stringify(payload, null, 2));
+      download("练习记录-" + Core.dayKey(Date.now()) + ".json", JSON.stringify(payload, null, 2));
       toast("备份已导出");
     });
 
